@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IELTS Vocab Master - Expanded Version">
+    <title>IELTS Vocab Master - 250 Words Edition</title>
+    
+    <!-- Fonts & Tailwind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="h-screen flex overflow-hidden text-slate-800">
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="w-72 bg-white border-r border-gray-200 flex flex-col hidden md:flex shadow-sm z-10">
+        <div class="h-20 flex items-center px-8 border-b border-gray-100 flex-shrink-0">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center text-white mr-3 shadow-lg shadow-blue-200">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-xl tracking-tight leading-none">IELTS<span class="text-blue-600">Master</span></h1>
+                <p class="text-xs text-gray-400 font-medium mt-1">250+ Vocabulary</p>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4">
+            <nav class="px-4 space-y-1">
+                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-item w-full flex items-center px-4 py-3 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors active">
+                    <i class="fas fa-th-large w-6"></i> Tổng quan
+                </button>
+                
+                <div class="pt-4 pb-2 px-4 text-[10px] font-bold text-gray-400 uppercase tracking-widest">Topics (25 words/each)</div>
+                <button onclick="showTopicIntro('environment')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-leaf text-green-500"></i></div> 
+                    <span class="ml-2">Environment</span>
+                </button>
+                <button onclick="showTopicIntro('education')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-book-reader text-blue-500"></i></div>
+                    <span class="ml-2">Education</span>
+                </button>
+                <button onclick="showTopicIntro('technology')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-laptop-code text-purple-500"></i></div>
+                    <span class="ml-2">Technology</span>
+                </button>
+                <button onclick="showTopicIntro('health')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-heartbeat text-red-500"></i></div>
+                    <span class="ml-2">Health</span>
+                </button>
+                <button onclick="showTopicIntro('work')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-briefcase text-orange-500"></i></div>
+                    <span class="ml-2">Work</span>
+                </button>
+                <button onclick="showTopicIntro('city')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-city text-indigo-500"></i></div>
+                    <span class="ml-2">City Life</span>
+                </button>
+                <button onclick="showTopicIntro('crime')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-gavel text-slate-500"></i></div>
+                    <span class="ml-2">Crime & Law</span>
+                </button>
+                 <button onclick="showTopicIntro('family')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-users text-pink-500"></i></div>
+                    <span class="ml-2">Family</span>
+                </button>
+                <button onclick="showTopicIntro('transport')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-bus text-yellow-500"></i></div>
+                    <span class="ml-2">Transport</span>
+                </button>
+                 <button onclick="showTopicIntro('tourism')" class="nav-item w-full flex items-center px-4 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 transition-colors group">
+                    <div class="w-6 flex justify-center"><i class="fas fa-plane-departure text-cyan-500"></i></div>
+                    <span class="ml-2">Tourism</span>
+                </button>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full relative bg-[#F3F4F6]">
+        <!-- Mobile Header -->
+        <header class="md:hidden h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 z-20">
+            <span class="font-bold text-lg text-blue-600">IELTS Master</span>
+            <button class="text-gray-600 p-2" onclick="alert('Vui lòng sử dụng Desktop để có trải nghiệm tốt nhất!')"><i class="fas fa-bars text-xl"></i></button>
+        </header>
+
+        <div id="app-content" class="flex-1 overflow-y-auto p-4 md:p-8 relative scroll-smooth">
+            
+            <!-- View: Dashboard -->
+            <div id="view-dashboard" class="max-w-7xl mx-auto fade-in">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-slate-800 mb-2">Thư viện Từ vựng IELTS</h1>
+                    <p class="text-slate-500 text-lg max-w-3xl">Đã cập nhật: 25 từ vựng chuyên sâu cho mỗi chủ đề. Chọn chủ đề để bắt đầu học.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Card Environment -->
+                    <div onclick="showTopicIntro('environment')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-green-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-5"><i class="fas fa-leaf text-8xl text-green-600"></i></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 mb-4"><i class="fas fa-leaf text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Environment</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-green-600">Vào học ngay <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Education -->
+                    <div onclick="showTopicIntro('education')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-blue-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-5"><i class="fas fa-book text-8xl text-blue-600"></i></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-4"><i class="fas fa-graduation-cap text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Education</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-blue-600">Vào học ngay <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                        </div>
+                    </div>
+
+                     <!-- Card Technology -->
+                     <div onclick="showTopicIntro('technology')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-purple-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-5"><i class="fas fa-microchip text-8xl text-purple-600"></i></div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 mb-4"><i class="fas fa-laptop-code text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Technology</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-purple-600">Vào học ngay <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                        </div>
+                    </div>
+
+                     <!-- Card Health -->
+                     <div onclick="showTopicIntro('health')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-red-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-600 mb-4"><i class="fas fa-heartbeat text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Health</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-red-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Card City -->
+                    <div onclick="showTopicIntro('city')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-indigo-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 mb-4"><i class="fas fa-city text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">City Life</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-indigo-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Crime -->
+                    <div onclick="showTopicIntro('crime')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-slate-400 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-600 mb-4"><i class="fas fa-gavel text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Crime & Law</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-slate-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Family -->
+                    <div onclick="showTopicIntro('family')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-pink-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-pink-50 rounded-xl flex items-center justify-center text-pink-600 mb-4"><i class="fas fa-users text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Family</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-pink-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Tourism -->
+                    <div onclick="showTopicIntro('tourism')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-cyan-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-cyan-50 rounded-xl flex items-center justify-center text-cyan-600 mb-4"><i class="fas fa-plane-departure text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Tourism</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-cyan-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Card Transport -->
+                     <div onclick="showTopicIntro('transport')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-yellow-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-yellow-50 rounded-xl flex items-center justify-center text-yellow-600 mb-4"><i class="fas fa-bus text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Transport</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-yellow-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Card Work -->
+                    <div onclick="showTopicIntro('work')" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-lg hover:border-orange-200 cursor-pointer transition-all duration-300 group relative overflow-hidden">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 mb-4"><i class="fas fa-briefcase text-xl"></i></div>
+                            <h3 class="font-bold text-lg mb-1 text-slate-800">Work & Career</h3>
+                            <p class="text-xs text-slate-500 mb-4">25 từ vựng</p>
+                            <div class="flex items-center text-xs font-semibold text-orange-600">Vào học ngay <i class="fas fa-arrow-right ml-2"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Topic Detail (Modified: No Mindmap Tab) -->
+            <div id="view-topic-intro" class="max-w-5xl mx-auto hidden fade-in">
+                <button onclick="switchView('dashboard')" class="mb-6 flex items-center text-slate-500 hover:text-slate-800 transition-colors font-medium">
+                    <i class="fas fa-arrow-left mr-2"></i> Quay lại Dashboard
+                </button>
+
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200 mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+                        <div>
+                            <span class="uppercase tracking-wider text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">Word List</span>
+                            <h1 id="topic-title" class="text-3xl font-bold text-slate-900 mt-2">Topic Name</h1>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="startQuiz('flashcard')" class="flex items-center gap-2 px-4 py-2 bg-yellow-50 text-yellow-700 rounded-lg text-sm font-semibold hover:bg-yellow-100 transition">
+                                <i class="fas fa-layer-group"></i> Flashcards
+                            </button>
+                            <button onclick="startQuiz('choice')" class="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold hover:bg-blue-100 transition">
+                                <i class="fas fa-check-circle"></i> Trắc nghiệm
+                            </button>
+                            <button onclick="startQuiz('fill')" class="flex items-center gap-2 px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold hover:bg-purple-100 transition">
+                                <i class="fas fa-pen"></i> Điền từ
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Content: Word List Only -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-xs text-gray-400 font-bold uppercase tracking-wider border-b border-gray-100">
+                                    <th class="pb-3 pl-2 w-1/4">Từ vựng</th>
+                                    <th class="pb-3 w-3/4">Định nghĩa & Ví dụ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="word-list-body" class="text-sm text-slate-600">
+                                <!-- Rows generated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View: Quiz Interface -->
+            <div id="view-quiz" class="max-w-3xl mx-auto hidden fade-in">
+                <div class="flex items-center justify-between mb-8">
+                    <button onclick="showTopicIntro(currentTopicId)" class="group flex items-center text-slate-500 hover:text-slate-800 transition-colors">
+                        <div class="w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center mr-3 group-hover:border-blue-400">
+                             <i class="fas fa-arrow-left text-sm"></i>
+                        </div>
+                        <span class="font-medium">Thoát</span>
+                    </button>
+                    <div class="text-right">
+                        <div class="text-xs text-gray-400 font-bold uppercase tracking-wider mb-1">Tiến độ</div>
+                        <div class="text-lg font-bold text-blue-600">
+                            <span id="q-current">1</span> <span class="text-gray-300">/</span> <span id="q-total">25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full bg-gray-200 h-2.5 rounded-full mb-10 overflow-hidden shadow-inner">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-blue-500 to-blue-600 h-full rounded-full transition-all duration-500 ease-out" style="width: 0%"></div>
+                </div>
+
+                <div id="quiz-card-container" class="bg-white rounded-3xl shadow-xl shadow-gray-100/50 border border-gray-100 p-8 md:p-12 min-h-[400px] flex flex-col justify-center items-center">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+
+            <!-- View: Result -->
+            <div id="view-result" class="max-w-2xl mx-auto hidden fade-in pt-8 text-center">
+                <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6 text-yellow-500 animate-pulse">
+                    <i class="fas fa-trophy text-5xl"></i>
+                </div>
+                
+                <h2 class="text-3xl font-bold text-slate-800 mb-2">Hoàn thành bài tập!</h2>
+                <p class="text-slate-500 mb-10">Bạn đã hoàn thành phiên luyện tập này.</p>
+
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-100 p-10 mb-10">
+                    <div class="grid grid-cols-3 divide-x divide-gray-100">
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase mb-1">Số câu</p>
+                            <p id="res-total" class="text-2xl font-bold text-gray-800">25</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase mb-1">Đúng</p>
+                            <p class="text-3xl font-bold text-blue-600"><span id="res-score">0</span></p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-400 font-bold uppercase mb-1">Tỉ lệ</p>
+                            <p id="res-percent" class="text-sm font-bold text-green-600 mt-1">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-4">
+                    <button onclick="showTopicIntro(currentTopicId)" class="px-6 py-3 bg-white border border-gray-200 text-gray-600 font-semibold rounded-xl hover:bg-gray-50 hover:border-gray-300 transition">
+                        Quay lại danh sách từ
+                    </button>
+                    <button onclick="startQuiz(currentMode)" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-200">
+                        Làm lại bài này
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- LOGIC SCRIPT -->
+    
+  <script src="js/script.js"></script>
+</body>
+</html>
